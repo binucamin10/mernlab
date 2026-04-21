@@ -1,202 +1,157 @@
-Exercise 1 — Design a webpage using HTML 
+Monthly budget calculator app:
 
-<!DOCTYPE html>
-<html>
-<head>
-  <title>My First Webpage</title>
-</head>
-<body>
-  <h1>Welcome to My Webpage</h1>
-  <p>This is a simple webpage created using HTML.</p>
-  <h2>About Me</h2>
-  <p>I am a web development student learning HTML basics.</p>
-  <ul>
-    <li>Name: Student</li>
-    <li>Course: Web Development</li>
-    <li>Year: 2024</li>
-  </ul>
-</body>
-</html>
-------------------------------------
+import 'package:flutter/material.dart';
 
-Exercise 2 — Working with HTML5 Forms and Media Elements
+void main() {
+  runApp(
+    MaterialApp(
+      home: InputScreen(),
+      debugShowCheckedModeBanner: false,
+    ),
+  );
+}
 
-<!DOCTYPE html>
-<html>
-<head>
-  <title>HTML5 Forms and Media</title>
-</head>
-<body>
-  <h1>HTML5 Forms and Media Elements</h1>
+// 🧾 Screen 1: Input
+class InputScreen extends StatefulWidget {
+  @override
+  State<InputScreen> createState() => _InputScreenState();
+}
 
-  <!-- Form -->
-  <h2>Registration Form</h2>
-  <form>
-    <label>Name: <input type="text" placeholder="Enter name"></label><br><br>
-    <label>Email: <input type="email" placeholder="Enter email"></label><br><br>
-    <label>Age: <input type="number" min="1" max="100"></label><br><br>
-    <label>DOB: <input type="date"></label><br><br>
-    <input type="submit" value="Submit">
-  </form>
+class _InputScreenState extends State<InputScreen> {
+  final TextEditingController income = TextEditingController();
+  final TextEditingController rent = TextEditingController();
+  final TextEditingController food = TextEditingController();
+  final TextEditingController transport = TextEditingController();
+  final TextEditingController others = TextEditingController();
 
-  <!-- Media -->
-  <h2>Media Elements</h2>
-  <img src="https://via.placeholder.com/200" alt="Sample Image"><br><br>
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Monthly Budget"),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(
+              controller: income,
+              decoration: const InputDecoration(
+                labelText: "Monthly Income",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: rent,
+              decoration: const InputDecoration(
+                labelText: "Rent / EMI",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: food,
+              decoration: const InputDecoration(
+                labelText: "Food Expenses",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: transport,
+              decoration: const InputDecoration(
+                labelText: "Transport",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: others,
+              decoration: const InputDecoration(
+                labelText: "Other Expenses",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              child: const Text("Show Result"),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ResultScreen(
+                      income: double.tryParse(income.text) ?? 0,
+                      rent: double.tryParse(rent.text) ?? 0,
+                      food: double.tryParse(food.text) ?? 0,
+                      transport: double.tryParse(transport.text) ?? 0,
+                      others: double.tryParse(others.text) ?? 0,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-  <video width="300" controls>
-    <source src="sample.mp4" type="video/mp4">
-    Your browser does not support video.
-  </video><br><br>
+// 📊 Screen 2: Result
+class ResultScreen extends StatelessWidget {
+  final double income;
+  final double rent;
+  final double food;
+  final double transport;
+  final double others;
 
-  <audio controls>
-    <source src="sample.mp3" type="audio/mpeg">
-    Your browser does not support audio.
-  </audio>
-</body>
-</html>
+  const ResultScreen({
+    required this.income,
+    required this.rent,
+    required this.food,
+    required this.transport,
+    required this.others,
+  });
 
-----------------------------------------------
+  @override
+  Widget build(BuildContext context) {
+    final double balance =
+        income - (rent + food + transport + others);
+    final bool overspending = balance < 0;
 
-Exercise 3 — Design a Web Page using HTML and CSS
-
-<!DOCTYPE html>
-<html>
-<head>
-  <title>HTML and CSS Page</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f0f0f0;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background-color: #333;
-      color: white;
-      text-align: center;
-      padding: 20px;
-    }
-    nav {
-      background-color: #555;
-      text-align: center;
-      padding: 10px;
-    }
-    nav a {
-      color: white;
-      margin: 0 15px;
-      text-decoration: none;
-    }
-    .content {
-      padding: 20px;
-      background-color: white;
-      margin: 20px;
-      border-radius: 8px;
-    }
-    footer {
-      background-color: #333;
-      color: white;
-      text-align: center;
-      padding: 10px;
-    }
-  </style>
-</head>
-<body>
-  <header><h1>My Website</h1></header>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#">About</a>
-    <a href="#">Contact</a>
-  </nav>
-  <div class="content">
-    <h2>Welcome!</h2>
-    <p>This page is designed using HTML and CSS.</p>
-  </div>
-  <footer><p>© 2024 My Website</p></footer>
-</body>
-</html>
-
---------------------------------------------------------
-
-Exercise 4 — Sign-In and Sign-Up Page with Navigation Bar using CSS
-
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Sign In / Sign Up</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f0f0f0; }
-    nav {
-      background-color: #333;
-      padding: 12px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
-      margin: 0 20px;
-      text-decoration: none;
-      font-size: 16px;
-    }
-    nav a:hover { color: #f0a500; }
-    .container {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      margin-top: 40px;
-    }
-    .box {
-      background: white;
-      padding: 30px;
-      border-radius: 8px;
-      width: 250px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    }
-    h2 { text-align: center; }
-    input {
-      width: 100%;
-      padding: 8px;
-      margin: 8px 0;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-    button {
-      width: 100%;
-      padding: 10px;
-      background-color: #333;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-    button:hover { background-color: #f0a500; }
-  </style>
-</head>
-<body>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#">Sign In</a>
-    <a href="#">Sign Up</a>
-    <a href="#">Contact</a>
-  </nav>
-
-  <div class="container">
-    <!-- Sign In -->
-    <div class="box">
-      <h2>Sign In</h2>
-      <input type="email" placeholder="Email">
-      <input type="password" placeholder="Password">
-      <button>Sign In</button>
-    </div>
-
-    <!-- Sign Up -->
-    <div class="box">
-      <h2>Sign Up</h2>
-      <input type="text" placeholder="Full Name">
-      <input type="email" placeholder="Email">
-      <input type="password" placeholder="Password">
-      <button>Sign Up</button>
-    </div>
-  </div>
-</body>
-</html>
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Result"),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("Monthly Income: ₹$income"),
+            Text("Rent / EMI: ₹$rent"),
+            Text("Food: ₹$food"),
+            Text("Transport: ₹$transport"),
+            Text("Others: ₹$others"),
+            const Divider(height: 30),
+            Text(
+              "Remaining Balance: ₹${balance.toStringAsFixed(2)}",
+              style: TextStyle(
+                color: overspending ? Colors.red : Colors.green,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              overspending
+                  ? "⚠ You are overspending!"
+                  : "✅ You are saving money!",
+              style: TextStyle(
+                color: overspending ? Colors.red : Colors.green,
+                fontSize: 16,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

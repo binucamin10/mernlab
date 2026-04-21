@@ -1,0 +1,155 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: InputScreen(),
+      debugShowCheckedModeBanner: false,
+    ),
+  );
+}
+
+// 🧾 Screen 1: Input
+class InputScreen extends StatefulWidget {
+  @override
+  State<InputScreen> createState() => _InputScreenState();
+}
+
+class _InputScreenState extends State<InputScreen> {
+  final TextEditingController income = TextEditingController();
+  final TextEditingController rent = TextEditingController();
+  final TextEditingController food = TextEditingController();
+  final TextEditingController transport = TextEditingController();
+  final TextEditingController others = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Monthly Budget"),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          children: [
+            TextField(
+              controller: income,
+              decoration: const InputDecoration(
+                labelText: "Monthly Income",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: rent,
+              decoration: const InputDecoration(
+                labelText: "Rent / EMI",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: food,
+              decoration: const InputDecoration(
+                labelText: "Food Expenses",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: transport,
+              decoration: const InputDecoration(
+                labelText: "Transport",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            TextField(
+              controller: others,
+              decoration: const InputDecoration(
+                labelText: "Other Expenses",
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            const SizedBox(height: 20),
+            ElevatedButton(
+              child: const Text("Show Result"),
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => ResultScreen(
+                      income: double.tryParse(income.text) ?? 0,
+                      rent: double.tryParse(rent.text) ?? 0,
+                      food: double.tryParse(food.text) ?? 0,
+                      transport: double.tryParse(transport.text) ?? 0,
+                      others: double.tryParse(others.text) ?? 0,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// 📊 Screen 2: Result
+class ResultScreen extends StatelessWidget {
+  final double income;
+  final double rent;
+  final double food;
+  final double transport;
+  final double others;
+
+  const ResultScreen({
+    required this.income,
+    required this.rent,
+    required this.food,
+    required this.transport,
+    required this.others,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final double balance =
+        income - (rent + food + transport + others);
+    final bool overspending = balance < 0;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Result"),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("Monthly Income: ₹$income"),
+            Text("Rent / EMI: ₹$rent"),
+            Text("Food: ₹$food"),
+            Text("Transport: ₹$transport"),
+            Text("Others: ₹$others"),
+            const Divider(height: 30),
+            Text(
+              "Remaining Balance: ₹${balance.toStringAsFixed(2)}",
+              style: TextStyle(
+                color: overspending ? Colors.red : Colors.green,
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              overspending
+                  ? "⚠ You are overspending!"
+                  : "✅ You are saving money!",
+              style: TextStyle(
+                color: overspending ? Colors.red : Colors.green,
+                fontSize: 16,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
